@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bintang Arya | Home</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="stars-container">
+  <div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div>
+  <div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div>
+  <div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div>
+  <div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div>
+  <div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div>
+</div>
+
+<div id="loading">
+  <div class="loader"></div>
+  <p>Loading...</p>
+  <p class="loading-sub">Memuat Musik & Konten</p>
+</div>
+
+<nav class="navbar">
+  <h2 class="logo">Bintang Raja Iblis</h2>
+
+  <div class="nav-links">
+    <a href="index.html" class="active">Home</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-box reveal">
+    <div class="hero-badge">PERSONAL WEBSITE</div>
+
+    <h1>BINTANG ARYA</h1>
+
+    <p id="typing"></p>
+
+    <div class="hero-buttons">
+      <a href="about.html" class="btn">Lihat Biodata</a>
+      <a href="contact.html" class="btn btn-outline">Contact</a>
+    </div>
+  </div>
+</section>
+
+<audio id="bgm" loop preload="auto">
+  <source src="bgm.mp3" type="audio/mpeg">
+  Browser kamu tidak support audio player.
+</audio>
+
+<div class="music-control" id="musicToggle">
+  <span class="music-icon">♪</span>
+  <span class="music-text">BG Music</span>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
