@@ -1,24 +1,49 @@
-const filters = document.querySelector('.filters');
-filters.hidden = false;
-filters.addEventListener('click', (e) => {
-  const chosen = e.target.closest('button');
-  if (!chosen) return;
-  filters.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b === chosen));
-  const f = chosen.dataset.f;
-  document.querySelectorAll('.card').forEach((card) => {
-    card.hidden = f !== 'all' && !card.dataset.c.split(' ').includes(f);
-  });
-});
+const menuToggle = document.getElementById("menu-toggle");
+const navLinks = document.getElementById("nav-links");
 
-// Types each role once, then rests on the first one
-const typed = document.getElementById('typed');
-if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  const roles = ['Game Developer', 'Security Learner', 'Web Developer'];
-  let r = 0, n = 0;
-  const step = () => {
-    typed.textContent = roles[r].slice(0, ++n);
-    if (n < roles[r].length) return setTimeout(step, 60);
-    if (++r < roles.length) { n = 0; setTimeout(step, 700); }
-  };
-  step();
+if (menuToggle && navLinks) {
+  menuToggle.addEventListener("click", () => {
+    const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+    menuToggle.setAttribute("aria-expanded", String(!isOpen));
+    menuToggle.setAttribute("aria-label", isOpen ? "Buka navigasi" : "Tutup navigasi");
+    navLinks.classList.toggle("open", !isOpen);
+  });
+
+  navLinks.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.setAttribute("aria-label", "Buka navigasi");
+      navLinks.classList.remove("open");
+    });
+  });
+}
+
+const revealItems = document.querySelectorAll(".reveal");
+if ("IntersectionObserver" in window) {
+  const revealObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("active");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  revealItems.forEach((item) => revealObserver.observe(item));
+} else {
+  revealItems.forEach((item) => item.classList.add("active"));
+}
+
+const sections = document.querySelectorAll("main section[id]");
+const menuItems = document.querySelectorAll(".nav-links a");
+if ("IntersectionObserver" in window) {
+  const sectionObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      menuItems.forEach((link) => {
+        const active = link.getAttribute("href") === `#${entry.target.id}`;
+        link.classList.toggle("active", active);
+      });
+    });
+  }, { rootMargin: "-35% 0px -55% 0px" });
+  sections.forEach((section) => sectionObserver.observe(section));
 }
