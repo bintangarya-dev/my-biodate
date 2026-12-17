@@ -1,109 +1,83 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Personal space Bintang Arya — web learner, student, dan calon game developer.">
-  <title>Bintang Arya | Personal Space</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Bintang Arya, software development student in Indonesia building web apps and games.">
+<title>Bintang Arya, web and game projects</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
 </head>
 <body>
+<header class="top wrap">
+  <a class="name" href="#home">Bintang Arya</a>
+  <nav aria-label="Main">
+    <a href="#projects">Projects</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <button type="button" id="theme" hidden>Dark mode</button>
+</header>
+<main id="home">
+  <section class="intro wrap">
+    <h1>I build games and things for the web.</h1>
+    <p>I’m a software development student in Indonesia, also learning about cybersecurity.</p>
+  </section>
 
-<div class="intro-screen" id="intro-screen" role="dialog" aria-modal="true" aria-labelledby="intro-title">
-  <div class="intro-grid" aria-hidden="true"></div>
-  <div class="matrix-rain" aria-hidden="true">
-    <span>01<br>10<br>11<br>00<br>01<br>10<br>01<br>11<br>00<br>10<br>01<br>11</span>
-    <span>10<br>01<br>00<br>11<br>10<br>10<br>01<br>00<br>11<br>01<br>10<br>00</span>
-    <span>11<br>00<br>01<br>10<br>01<br>11<br>00<br>10<br>11<br>00<br>01<br>10</span>
-    <span>00<br>11<br>10<br>01<br>11<br>00<br>10<br>01<br>00<br>11<br>10<br>01</span>
-    <span>01<br>11<br>00<br>10<br>11<br>01<br>10<br>00<br>01<br>10<br>11<br>00</span>
-    <span>10<br>00<br>11<br>01<br>00<br>10<br>11<br>01<br>10<br>00<br>01<br>11</span>
-    <span>11<br>10<br>01<br>00<br>10<br>01<br>11<br>00<br>11<br>01<br>00<br>10</span>
-    <span>01<br>00<br>10<br>11<br>01<br>10<br>00<br>11<br>10<br>01<br>11<br>00</span>
-    <span>00<br>11<br>01<br>10<br>00<br>11<br>10<br>01<br>11<br>00<br>10<br>01</span>
-    <span>10<br>01<br>11<br>00<br>10<br>00<br>01<br>11<br>01<br>10<br>00<br>11</span>
-    <span>11<br>00<br>10<br>01<br>11<br>10<br>01<br>00<br>10<br>11<br>01<br>00</span>
-  </div>
-  <div class="intro-content" aria-hidden="true">
-    <p class="intro-kicker">KONEKSI AMAN / 001</p>
-    <div class="intro-orb" aria-hidden="true"><span class="orb-core"></span><span class="orb-ring orb-ring-one"></span><span class="orb-ring orb-ring-two"></span><span class="orb-axis"></span></div>
-    <p class="intro-terminal" aria-hidden="true"><span>guest@bintang:~$</span> whoami</p>
-    <h1 id="intro-title">Halo, aku <span>Bintang.</span></h1>
-    <p class="intro-copy">Pelajar, web learner, dan calon game developer dari Medan. Selamat datang di ruang digitalku.</p>
-    <button class="btn intro-enter" id="intro-enter" type="button">Masuk ke halaman</button>
-    <p class="intro-hint">Suara dapat dinyalakan setelah masuk</p>
-  </div>
-</div>
-
-<!-- Stars Background -->
-<div class="stars-container">
-  <div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div>
-  <div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div>
-  <div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div>
-  <div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div>
-  <div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div>
-</div>
-
-<div id="loading">
-  <div class="loader"></div>
-  <p>Loading...</p>
-  <p class="loading-sub">Menyiapkan halaman personal</p>
-</div>
-
-<nav class="navbar" aria-label="Navigasi utama">
-  <a class="logo" href="index.html">Bintang Arya</a>
-  <div class="nav-links">
-    <a href="index.html" class="active" aria-current="page">Home</a>
-    <a href="about.html">About</a>
-    <a href="contact.html">Contact</a>
-  </div>
-</nav>
-
-<main>
-  <section class="hero" aria-labelledby="hero-title">
-    <div class="hero-box reveal">
-      <p class="eyebrow">PERSONAL SPACE / 2026</p>
-      <h1 id="hero-title">BINTANG<br><span>ARYA</span></h1>
-      <p id="typing" aria-label="Perkenalan singkat"></p>
-      <p class="hero-intro">Membangun ide, mempelajari teknologi, dan menciptakan pengalaman digital yang punya karakter.</p>
-      <div class="hero-buttons">
-        <a href="about.html" class="btn">Lihat biodata</a>
-        <a href="contact.html" class="btn btn-outline">Hubungi saya</a>
+  <section id="projects" class="wrap" aria-labelledby="projects-title">
+    <h2 id="projects-title">Pick a project</h2>
+    <div class="picker">
+      <div class="choices" id="choices" hidden>
+        <button type="button" aria-pressed="true" aria-controls="cyberlab">Aster CyberLab</button>
+        <button type="button" aria-pressed="false" aria-controls="mistpeak">Mistpeak Road</button>
+        <button type="button" aria-pressed="false" aria-controls="asterstore">AsterStore</button>
+      </div>
+      <div class="stage">
+        <article id="cyberlab" class="project p1">
+          <h3>Aster CyberLab</h3>
+          <p>An offline cyber-themed story game focused on tactical exploration, puzzle-based hacking, and missions.</p>
+          <p class="facts">In development. Built with Godot and GDScript.</p>
+        </article>
+        <article id="mistpeak" class="project p2">
+          <h3>Mistpeak Road</h3>
+          <p>A browser-based 3D action experience built around an atmospheric road journey.</p>
+          <p class="facts">In development. Built with Three.js, WebGL and JavaScript.</p>
+        </article>
+        <article id="asterstore" class="project p3">
+          <h3>AsterStore</h3>
+          <p>A hub concept for discovering and getting independent games.</p>
+          <p class="facts">Concept. Planned with HTML, CSS and JavaScript.</p>
+        </article>
       </div>
     </div>
   </section>
 
-  <section class="game-section reveal" aria-labelledby="game-title">
-    <div class="game-card">
-      <div class="section-heading">
-        <p class="eyebrow">MINI GAME / 01</p>
-        <h2 id="game-title">Tangkap bintangnya.</h2>
-        <p>Klik bintang yang muncul sebelum waktunya habis. Pecahkan skor terbaikmu.</p>
-      </div>
-      <div class="game-stats" aria-live="polite">
-        <span>Skor <strong id="score">0</strong></span>
-        <span>Waktu <strong id="time">20</strong>s</span>
-        <span>Best <strong id="best-score">0</strong></span>
-      </div>
-      <div class="game-board" id="game-board" aria-label="Papan permainan">
-        <span class="game-message" id="game-message">Siap bermain?</span>
-        <button class="target-star" id="target-star" type="button" aria-label="Bintang target">✦</button>
-      </div>
-      <button class="btn game-start" id="game-start" type="button">Mulai game</button>
+  <section id="about" class="wrap split">
+    <h2>About me</h2>
+    <div>
+      <p class="lead">I’m learning how software works from the inside out, from writing interfaces to understanding the systems behind them.</p>
+      <p>I like taking a rough idea, breaking it into smaller problems, and making it work.</p>
+      <dl>
+        <dt>Languages</dt><dd>HTML, CSS, JavaScript, Java, Python, PHP</dd>
+        <dt>Tools</dt><dd>MySQL, Git, GitHub, Godot, Three.js</dd>
+        <dt>Interests</dt><dd>Web development, game development, cybersecurity, UI engineering</dd>
+      </dl>
     </div>
+  </section>
+
+  <section id="contact" class="wrap">
+    <h2>Have an idea? Send it over.</h2>
+    <p>I’m open to talking about projects and learning with other developers.</p>
+    <a class="mail" href="mailto:tytialo091@gmail.com">tytialo091@gmail.com</a>
+    <p class="social">
+      <a href="https://github.com/bintangarya-dev" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://instagram.com/Chef_tytialo" target="_blank" rel="noopener noreferrer">Instagram</a>
+    </p>
   </section>
 </main>
-
-<audio id="bgm" loop preload="auto" aria-label="Musik latar">
-  <source src="bgm.mp3" type="audio/mpeg">
-  Browser kamu tidak support audio player.
-</audio>
-
-<button class="music-control" id="musicToggle" type="button" aria-label="Nyalakan musik" aria-pressed="false">
-  <span class="music-icon" aria-hidden="true">♪</span>
-  <span class="music-text">Musik mati</span>
-</button>
-
-<script src="script.js"></script>
+<footer class="wrap"><p>Designed and built by Bintang Arya</p><a href="#home">Back to top</a></footer>
 </body>
-    </html>
+</html>
